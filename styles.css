@@ -2,8 +2,15 @@ body {
   padding: 25px;
   min-height: 100vh;
   margin: 0;
-  background: linear-gradient(135deg, #0F172A, #1E1B4B, #134E4A);
-  color: #CBD5E1;
+  /* Latar belakang langit biru cerah khas Doraemon dengan efek awan lembut */
+  background-color: #0096D6;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.35) 0%, transparent 18%),
+    radial-gradient(circle at 86% 14%, rgba(255, 255, 255, 0.30) 0%, transparent 20%),
+    radial-gradient(circle at 78% 82%, rgba(255, 255, 255, 0.25) 0%, transparent 22%),
+    radial-gradient(circle at 20% 85%, rgba(255, 255, 255, 0.22) 0%, transparent 16%),
+    linear-gradient(135deg, #0084C7 0%, #00A8E8 50%, #7DD3FC 100%);
+  color: #1E293B;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
@@ -11,16 +18,38 @@ body {
   max-width: 1000px;
   margin: 0 auto;
   text-align: center;
+  position: relative;
 }
 
-/* Memberikan bayangan teks agar judul terbaca kontras di atas latar berwarna */
+/* Gambar Karakter Doraemon otomatis di atas judul (Tanpa file gambar eksternal) */
+.page-wrapper::before {
+  content: "";
+  display: block;
+  width: 115px;
+  height: 115px;
+  margin: 0 auto 8px auto;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='58' r='48' fill='%230096D6' stroke='%231E293B' stroke-width='3'/%3E%3Cellipse cx='60' cy='66' rx='40' ry='36' fill='%23FFFFFF' stroke='%231E293B' stroke-width='2.5'/%3E%3Cellipse cx='50' cy='38' rx='9' ry='11' fill='%23FFFFFF' stroke='%231E293B' stroke-width='2.5'/%3E%3Cellipse cx='70' cy='38' rx='9' ry='11' fill='%23FFFFFF' stroke='%231E293B' stroke-width='2.5'/%3E%3Ccircle cx='53' cy='39' r='3.2' fill='%231E293B'/%3E%3Ccircle cx='54' cy='38' r='1.1' fill='%23FFFFFF'/%3E%3Ccircle cx='67' cy='39' r='3.2' fill='%231E293B'/%3E%3Ccircle cx='68' cy='38' r='1.1' fill='%23FFFFFF'/%3E%3Ccircle cx='60' cy='50' r='6.5' fill='%23E60012' stroke='%231E293B' stroke-width='2'/%3E%3Ccircle cx='58' cy='48' r='1.8' fill='%23FFFFFF'/%3E%3Cline x1='60' y1='56.5' x2='60' y2='76' stroke='%231E293B' stroke-width='2.5' stroke-linecap='round'/%3E%3Cpath d='M36 66 Q60 86 84 66' fill='none' stroke='%231E293B' stroke-width='2.5' stroke-linecap='round'/%3E%3Cline x1='24' y1='52' x2='43' y2='56' stroke='%231E293B' stroke-width='2' stroke-linecap='round'/%3E%3Cline x1='22' y1='61' x2='42' y2='61' stroke='%231E293B' stroke-width='2' stroke-linecap='round'/%3E%3Cline x1='24' y1='70' x2='43' y2='66' stroke='%231E293B' stroke-width='2' stroke-linecap='round'/%3E%3Cline x1='96' y1='52' x2='77' y2='56' stroke='%231E293B' stroke-width='2' stroke-linecap='round'/%3E%3Cline x1='98' y1='61' x2='78' y2='61' stroke='%231E293B' stroke-width='2' stroke-linecap='round'/%3E%3Cline x1='96' y1='70' x2='77' y2='66' stroke='%231E293B' stroke-width='2' stroke-linecap='round'/%3E%3Crect x='25' y='96' width='70' height='9' rx='4.5' fill='%23E60012' stroke='%231E293B' stroke-width='2.5'/%3E%3Ccircle cx='60' cy='105' r='9' fill='%23FFD700' stroke='%231E293B' stroke-width='2.5'/%3E%3Cline x1='52' y1='103' x2='68' y2='103' stroke='%231E293B' stroke-width='2'/%3E%3Ccircle cx='60' cy='107' r='2' fill='%231E293B'/%3E%3C/svg%3E");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  filter: drop-shadow(0 6px 12px rgba(0, 45, 90, 0.3));
+  animation: floatDoraemon 3s ease-in-out infinite;
+}
+
+@keyframes floatDoraemon {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+/* Judul dashboard dengan kontras cerah & efek bayangan biru laut */
 .title, h2 {
-  color: #F8FAFC;
-  text-shadow: 2px 2px 6px rgba(2, 6, 23, 0.75);
+  color: #FFFFFF;
+  text-shadow: 0 3px 0 #0369A1, 0 6px 14px rgba(0, 40, 80, 0.35);
 }
 
 .title {
-  color: #38BDF8;
+  color: #FEF08A; /* Kuning lonceng Doraemon */
+  margin-top: 0;
 }
 
 /* Kontainer Grid Utama */
@@ -28,154 +57,201 @@ body {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 20px;
-  margin-top: 20px;
+  gap: 22px;
+  margin-top: 28px;
 }
 
 /* Pengaturan default untuk Layar Lebar / Desktop (Tampil 3 Kolom) */
 .profile-card {
-  flex: 0 1 calc(33.333% - 20px);
+  flex: 0 1 calc(33.333% - 22px);
   box-sizing: border-box;
+  position: relative;
+  margin-top: 12px;
+}
+
+/* Lonceng Emas Doraemon di atas setiap kartu */
+.profile-card::before {
+  content: "";
+  box-sizing: border-box;
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #FFFBEB, #FACC15 55%, #D97706 100%);
+  border: 2.5px solid #1E293B;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+  z-index: 2;
+  transition: transform 0.25s ease;
+}
+
+/* Garis lubang lonceng */
+.profile-card::after {
+  content: "";
+  box-sizing: border-box;
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 2.5px;
+  background-color: #1E293B;
+  border-radius: 2px;
+  z-index: 3;
+  transition: transform 0.25s ease;
+}
+
+.profile-card:hover::before,
+.profile-card:hover::after {
+  transform: translateX(-50%) translateY(-5px);
 }
 
 /* Pengaturan Tabel di dalam setiap Profil (Tanpa Garis Dalam) */
 table.profile-table {
   border-collapse: separate;
   border-spacing: 0;
-  border: 2px solid #38BDF8;
-  border-top: 6px solid #0EA5E9;
+  border: 3px solid #0096D6;
+  border-top: 8px solid #E60012; /* Kalung merah Doraemon */
   width: 100%;
-  /* Latar belakang kartu berwarna dengan transparansi agar menyatu dengan background */
-  background-color: rgba(30, 41, 59, 0.92);
-  border-radius: 12px;
+  background-color: rgba(255, 255, 255, 0.96);
+  border-radius: 18px;
   overflow: hidden;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 8px 20px rgba(0, 55, 110, 0.22);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 table.profile-table:hover {
   transform: translateY(-5px);
-  box-shadow: 0 10px 24px rgba(14, 165, 233, 0.4);
+  box-shadow: 0 14px 28px rgba(0, 55, 110, 0.35);
 }
 
 table.profile-table td {
   border: none;
-  padding: 22px 20px;
+  padding: 28px 20px 22px 20px;
   text-align: center;
 }
 
 table.profile-table h3 {
   margin-top: 0;
   margin-bottom: 8px;
-  color: #F8FAFC;
+  font-size: 1.2rem;
+  color: #0284C7;
 }
 
 table.profile-table p {
-  color: #CBD5E1;
+  color: #334155;
   margin: 5px 0;
 }
 
-/* Variasi Warna-Warni Otomatis untuk Setiap Kartu Profil */
+/* Styling opsional jika di dalam kartu ada tombol atau link login */
+table.profile-table button,
+table.profile-table a.btn {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 9px 20px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #0096D6, #0284C7);
+  color: #FFFFFF;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 150, 214, 0.35);
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+table.profile-table button:hover,
+table.profile-table a.btn:hover {
+  transform: scale(1.05);
+  filter: brightness(1.08);
+}
+
+/* === VARIASI WARNA-WARNI TEMA DUNIA DORAEMON === */
+
+/* 1. Tema Doraemon (Putih Kantong Ajaib, Biru Langit, Kalung Merah) */
 .profile-card:nth-child(6n+1) table.profile-table {
-  background-color: rgba(15, 23, 42, 0.92);
-  border-color: #0284C7;
-  border-top-color: #38BDF8;
+  background: linear-gradient(180deg, #FFFFFF 0%, #E0F2FE 100%);
+  border-color: #0096D6;
+  border-top-color: #E60012;
 }
 .profile-card:nth-child(6n+1) table.profile-table:hover {
-  box-shadow: 0 10px 24px rgba(56, 189, 248, 0.38);
+  box-shadow: 0 12px 26px rgba(0, 150, 214, 0.45);
 }
-.profile-card:nth-child(6n+1) table.profile-table h3 {
-  color: #E0F2FE;
-}
-.profile-card:nth-child(6n+1) table.profile-table p {
-  color: #BAE6FD;
-}
+.profile-card:nth-child(6n+1) table.profile-table h3 { color: #0369A1; }
+.profile-card:nth-child(6n+1) table.profile-table p { color: #1E3A8A; }
 
+/* 2. Tema Dorami (Kuning Ceria & Pita Merah) */
 .profile-card:nth-child(6n+2) table.profile-table {
-  background-color: rgba(6, 44, 34, 0.92);
-  border-color: #059669;
-  border-top-color: #34D399;
+  background: linear-gradient(180deg, #FEFCE8 0%, #FEF08A 100%);
+  border-color: #EAB308;
+  border-top-color: #E60012;
 }
 .profile-card:nth-child(6n+2) table.profile-table:hover {
-  box-shadow: 0 10px 24px rgba(52, 211, 153, 0.38);
+  box-shadow: 0 12px 26px rgba(234, 179, 8, 0.45);
 }
-.profile-card:nth-child(6n+2) table.profile-table h3 {
-  color: #D1FAE5;
-}
-.profile-card:nth-child(6n+2) table.profile-table p {
-  color: #A7F3D0;
-}
+.profile-card:nth-child(6n+2) table.profile-table h3 { color: #A16207; }
+.profile-card:nth-child(6n+2) table.profile-table p { color: #713F12; }
 
+/* 3. Tema Pintu Ke Mana Saja (Pink Magenta) */
 .profile-card:nth-child(6n+3) table.profile-table {
-  background-color: rgba(30, 20, 56, 0.92);
-  border-color: #7C3AED;
-  border-top-color: #A78BFA;
+  background: linear-gradient(180deg, #FDF2F8 0%, #FBCFE8 100%);
+  border-color: #EC4899;
+  border-top-color: #DB2777;
 }
 .profile-card:nth-child(6n+3) table.profile-table:hover {
-  box-shadow: 0 10px 24px rgba(167, 139, 250, 0.38);
+  box-shadow: 0 12px 26px rgba(236, 72, 153, 0.45);
 }
-.profile-card:nth-child(6n+3) table.profile-table h3 {
-  color: #EDE9FE;
-}
-.profile-card:nth-child(6n+3) table.profile-table p {
-  color: #DDD6FE;
-}
+.profile-card:nth-child(6n+3) table.profile-table h3 { color: #BE185D; }
+.profile-card:nth-child(6n+3) table.profile-table p { color: #831843; }
 
+/* 4. Tema Baling-Baling Bambu (Hijau Tosca Segar) */
 .profile-card:nth-child(6n+4) table.profile-table {
-  background-color: rgba(46, 16, 33, 0.92);
-  border-color: #E11D48;
-  border-top-color: #FB7185;
+  background: linear-gradient(180deg, #F0FDFA 0%, #CCFBF1 100%);
+  border-color: #14B8A6;
+  border-top-color: #0D9488;
 }
 .profile-card:nth-child(6n+4) table.profile-table:hover {
-  box-shadow: 0 10px 24px rgba(251, 113, 133, 0.38);
+  box-shadow: 0 12px 26px rgba(20, 184, 166, 0.45);
 }
-.profile-card:nth-child(6n+4) table.profile-table h3 {
-  color: #FFE4E6;
-}
-.profile-card:nth-child(6n+4) table.profile-table p {
-  color: #FECDD3;
-}
+.profile-card:nth-child(6n+4) table.profile-table h3 { color: #0F766E; }
+.profile-card:nth-child(6n+4) table.profile-table p { color: #134E4A; }
 
+/* 5. Tema Kue Dorayaki / Gian (Oranye Hangat) */
 .profile-card:nth-child(6n+5) table.profile-table {
-  background-color: rgba(39, 26, 7, 0.92);
-  border-color: #D97706;
-  border-top-color: #FBBF24;
+  background: linear-gradient(180deg, #FFF7ED 0%, #FED7AA 100%);
+  border-color: #F97316;
+  border-top-color: #EA580C;
 }
 .profile-card:nth-child(6n+5) table.profile-table:hover {
-  box-shadow: 0 10px 24px rgba(251, 191, 36, 0.38);
+  box-shadow: 0 12px 26px rgba(249, 115, 22, 0.45);
 }
-.profile-card:nth-child(6n+5) table.profile-table h3 {
-  color: #FEF3C7;
-}
-.profile-card:nth-child(6n+5) table.profile-table p {
-  color: #FDE68A;
-}
+.profile-card:nth-child(6n+5) table.profile-table h3 { color: #C2410C; }
+.profile-card:nth-child(6n+5) table.profile-table p { color: #7C2D12; }
 
+/* 6. Tema Mesin Waktu (Ungu Cerah) */
 .profile-card:nth-child(6n+6) table.profile-table {
-  background-color: rgba(8, 38, 46, 0.92);
-  border-color: #0891B2;
-  border-top-color: #22D3EE;
+  background: linear-gradient(180deg, #FAF5FF 0%, #E9D5FF 100%);
+  border-color: #A855F7;
+  border-top-color: #7E22CE;
 }
 .profile-card:nth-child(6n+6) table.profile-table:hover {
-  box-shadow: 0 10px 24px rgba(34, 211, 238, 0.38);
+  box-shadow: 0 12px 26px rgba(168, 85, 247, 0.45);
 }
-.profile-card:nth-child(6n+6) table.profile-table h3 {
-  color: #CFFAFE;
-}
-.profile-card:nth-child(6n+6) table.profile-table p {
-  color: #A5F3FC;
-}
+.profile-card:nth-child(6n+6) table.profile-table h3 { color: #6B21A8; }
+.profile-card:nth-child(6n+6) table.profile-table p { color: #4C1D95; }
 
 /* === RESPONSIVE LAYOUT (MEDIA QUERIES) === */
 
 /* Untuk Layar Tablet (Tampil 2 Kolom) */
 @media (max-width: 768px) {
   .profile-card {
-    flex: 0 1 calc(50% - 20px);
+    flex: 0 1 calc(50% - 22px);
   }
 }
 
-/* Untuk Layar Smartphone / HP (Tampil 1 Kolom pas / 6 Baris kebawah) */
+/* Untuk Layar Smartphone / HP (Tampil 1 Kolom) */
 @media (max-width: 480px) {
   .profile-card {
     flex: 0 1 100%;
